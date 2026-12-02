@@ -20,26 +20,25 @@ public class CafeControl {
     	this.cafeView = new CafeView(this, primaryStage, cafeModel);
     }
 	
-	public void leseAusDatei(String typ) {
-    	try {
-      		if("csv".equals(typ)){
-      				cafeModel.leseAusDatei(typ);
-      	  			cafeView.zeigeInformationsfensterAn(
-      	  	   			"Das Cafe wurde gelesen!");
-      		}
-       		else{
-       			cafeView.zeigeInformationsfensterAn(
-	   				"Noch nicht implementiert!");
-	   		}
-		}
-		catch(IOException exc){
-			cafeView.zeigeFehlermeldungsfensterAn(
-				"IOException beim Lesen!");
-		}
-		catch(Exception exc){
-			cafeView.zeigeFehlermeldungsfensterAn(
-				"Unbekannter Fehler beim Lesen!");
-		}
+	void leseAusDatei(String typ) {
+
+	    try {
+
+	        cafeModel.leseAusDatei(typ);
+
+	        cafeView.zeigeInformationsfensterAn(
+	            "Das Cafe wurde gelesen!");
+
+	    } catch (IOException exc) {
+
+	        cafeView.zeigeFehlermeldungsfensterAn(
+	            "IOException beim Lesen!");
+
+	    } catch (Exception exc) {
+
+	        cafeView.zeigeFehlermeldungsfensterAn(
+	            "Unbekannter Fehler beim Lesen!");
+	    }
 	}
 		
 	public void schreibeCafesInCsvDatei()  {
