@@ -3,11 +3,32 @@ package business;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import fabrikmethode.*;
+import java.util.HashSet;
+import java.util.Set;
 
-public class CafeModel {
+import fabrikmethode.*;
+import ownUtil.Observable;
+import ownUtil.Observer;
+
+public class CafeModel implements Observable {
 
     private Cafe cafe;
+    
+    private static CafeModel theInstance;
+    public Set<Observer> observers;
+
+    private CafeModel() {
+    	observers = new HashSet<>();
+    }
+    
+    public static CafeModel getInstance() {
+
+        if (theInstance == null) {
+            theInstance = new CafeModel();
+        }
+
+        return theInstance;
+    }
 
     public void leseAusDatei(String typ)
             throws IOException {
@@ -28,6 +49,7 @@ public class CafeModel {
             zeile[4].split("_"));
 
         reader.schliesseDatei();
+        notifyObserver();
     }
 
     public void schreibeCafesInCsvDatei()
@@ -47,5 +69,26 @@ public class CafeModel {
 
     public void setCafe(Cafe cafe) {
         this.cafe = cafe;
+        notifyObserver();
     }
+
+	@Override
+	public void addObserver(Observer obs) {
+		// TODO Auto-generated method stub
+		observers.add(obs);
+	}
+
+	@Override
+	public void removeObserver(Observer obs) {
+		// TODO Auto-generated method stub
+		observers.remove(obs);
+	}
+
+	@Override
+	public void notifyObserver() {
+		// TODO Auto-generated method stub
+		for(Observer obs: observers) {
+			obs.update();
+		}
+	}
 }
