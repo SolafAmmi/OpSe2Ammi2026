@@ -145,17 +145,12 @@ public class CafeView implements Observer{
 		    	control.leseAusDatei("txt");
 		    }
     	});
-	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				control.schreibeCafesInCsvDatei();
-			}	
-	    });
+	    mnItmCsvExport.setOnAction(	e -> control.schreibeCafesInCsvDatei());
     }
     
     private void nehmeCafeAuf(){
     	try{ 
-    		model.setCafe(new Cafe(
+    		model.addCafe(new Cafe(
     			txtName.getText(), 
    	            txtOrt.getText(),
    	            txtBeschreibung.getText(),
@@ -169,9 +164,13 @@ public class CafeView implements Observer{
     }
    
      void zeigeCafeAn(){
-    	if(model.getCafe() != null){
-    		txtAnzeige.setText(
-    			model.getCafe().gibCafeZurueck(' '));
+    	if(model.getCafe().size() >0){
+    		StringBuffer text = new StringBuffer();
+    		for(Cafe c: model.getCafe()) {
+    			text.append(c.gibCafeZurueck(' '));
+    		}
+    		txtAnzeige.setText(text.toString());
+    		
     	}
     	else{
     		zeigeInformationsfensterAn("Bisher wurde keine Cafe aufgenommen!");

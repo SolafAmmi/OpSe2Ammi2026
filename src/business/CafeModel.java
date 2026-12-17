@@ -3,6 +3,7 @@ package business;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -12,12 +13,12 @@ import ownUtil.Observer;
 
 public class CafeModel implements Observable {
 
-    private Cafe cafe;
+    private ArrayList<Cafe> cafe= new ArrayList<>();
     
     private static CafeModel theInstance;
     public Set<Observer> observers;
 
-    private CafeModel() {
+    	CafeModel() {
     	observers = new HashSet<>();
     }
     
@@ -41,15 +42,15 @@ public class CafeModel implements Observable {
 
         String[] zeile = reader.leseAusDatei();
 
-        this.cafe = new Cafe(
+        this.cafe.add(new Cafe(
             zeile[0],
             zeile[1],
             zeile[2],
             zeile[3],
-            zeile[4].split("_"));
+            zeile[4].split("_")));
 
         reader.schliesseDatei();
-        notifyObserver();
+     //   notifyObserver();
     }
 
     public void schreibeCafesInCsvDatei()
@@ -59,16 +60,21 @@ public class CafeModel implements Observable {
             new BufferedWriter(
                 new FileWriter("cafesAusgabe.csv", true));
 
-        aus.write(this.cafe.gibCafeZurueck(';'));
+      for(Cafe c: cafe) {
+    	  aus.write(c.gibCafeZurueck(';'));
+      }
         aus.close();
     }
+    
+    
 
-    public Cafe getCafe() {
-        return cafe;
-    }
+   
+    public ArrayList<Cafe> getCafe() {
+		return cafe;
+	}
 
-    public void setCafe(Cafe cafe) {
-        this.cafe = cafe;
+	public void addCafe(Cafe cafe) {
+        this.cafe.add(cafe);
         notifyObserver();
     }
 

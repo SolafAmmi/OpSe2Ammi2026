@@ -1,5 +1,6 @@
 package gui.guiGastronomien;
 
+import business.Cafe;
 import business.CafeModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -76,10 +77,12 @@ private CafeModel cafesModel;
     }
    
      void zeigeCafesAn(){
-    		if(cafesModel.getCafe() != null){
-    			txtAnzeigeCafes.setText(
-    				cafesModel.getCafe()
- 				.gibCafeZurueck(' '));
+    		if(cafesModel.getCafe().size() >0){
+    			StringBuffer text= new StringBuffer();
+    			for(Cafe c: cafesModel.getCafe()) {
+    				text.append(c.gibCafeZurueck(' '));
+    			}
+    			txtAnzeigeCafes.setText(text.toString());
     		}
     		else{
     			zeigeInformationsfensterAn(

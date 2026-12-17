@@ -10,6 +10,9 @@ public class Cafe {
     
     public Cafe(String name, String ort, String beschreibung,
        	String mitBaeckerei, String[] kaffeeprodukte){
+    	if(kaffeeprodukte == null) {
+    		throw new IllegalArgumentException("Fehler"); }
+
     	this.name = name;
       	this.ort = ort;
        	this.beschreibung = beschreibung;
